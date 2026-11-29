@@ -3,23 +3,23 @@ public:
     bool isAnagram(string s, string t) {
         if(s.size()!=t.size()){
             return false;
+           
         }
-        unordered_map<char, int>freq1;
+        unordered_map<char, int>mp;
         for(int i=0; i<s.size(); i++){
-            freq1[s[i]]++;
+            mp[s[i]]++;
         }
         for(int i=0; i<t.size(); i++){
-            if(freq1.find(t[i])!=freq1.end()){
-                if(freq1[t[i]]==0){
+            if(mp.find(t[i])!=mp.end()){
+                if(mp[t[i]]==0){
                     return false;
                     break;
                 }
-                 freq1[t[i]]--;
-            }
-            else{
-               return false;
+                mp[t[i]]--;
+            }else{ 
+            return false;
             }
         }
-      return true;
+        return true;
     }
 };
